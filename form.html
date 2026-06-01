@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.6.1/jquery.min.js"></script>
+    <style>
+        .box { 
+            border: 1px solid navy; 
+            padding: 20px; 
+            margin-bottom: 20px; 
+            border-radius: 5px; 
+            max-width: 500px; 
+        }
+
+        input, textarea { 
+            width: 100%; 
+            margin-bottom: 10px; 
+            display: block; 
+        }
+
+        button { 
+            background: navy; 
+            color: beige; 
+            border: none; 
+            padding: 8px 15px; 
+            border-radius: 4px; 
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Form Input -->
+    <div class="box">
+        <h3>Create Post</h3>
+        <form id="postForm">
+            <label>Judul</label>
+            <input type="text" id="title" placeholder="Masukkan judul">
+            <label>Teks</label>
+            <textarea id="body" placeholder="Masukkan teks"></textarea>
+            <button type="submit">Kirim</button>
+        </form>
+    </div>
+
+    <!-- Output -->
+    <div class="box">
+        <h3>Output</h3>
+        <h2 id="outTitle"></h2>
+        <p id="outBody"></p>
+    </div>
+
+    <script>
+        $('#postForm').on('submit', function (e) {
+            e.preventDefault(); // Biar gak reload
+
+            $.ajax({
+                type: "POST",
+                url: "https://jsonplaceholder.typicode.com/posts",
+                data: { title: $('#title').val(), body: $('#body').val() },
+                success: function (response) {
+                    // Tampilkan hasil ke Output
+                    $('#outTitle').text(response.title);
+                    $('#outBody').text(response.body);
+                }
+            });
+        });
+    </script>
+    <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Hic corporis dolorem repellendus eum mollitia quos labore fuga debitis earum ex quidem quis molestias ipsa delectus dolorum excepturi, minima vel dolore.</p>
+</body>
+</html>
